@@ -1,0 +1,16 @@
+# Sample Technical Manual Excerpts
+
+[Section: Power Systems]
+The XR-200 power module requires a 48V DC input. Fault code F12 indicates an overcurrent on channel 2. To clear F12, disconnect the load for 10 seconds, then reapply power while holding the reset toggle. Inspect the second fuse on the left; its rating is 15A slow-blow.
+
+[Section: Cooling]
+The device uses dual 120mm PWM fans. Fan 1 is primary, fan 2 is secondary. Error E02 appears when the secondary fan tachometer reports zero RPM for more than 5 seconds. Replace the second fan before restarting the device.
+
+[Section: Networking]
+Port 1 is uplink-only and supports 10GbE. Port 2 and Port 3 are combo ports that support 1GbE/2.5GbE. When the log shows "Link flap on second port", verify the SFP module seating and clean the contacts. Use the backup fiber if primary is unstable.
+
+[Section: Firmware]
+Firmware packages are named fw-major.minor.patch.img. To roll back, hold the recovery button for 12 seconds during boot until the second beep. Do not interrupt power during this process.
+
+[Section: Sensors]
+Temperature sensors: T1 (power board), T2 (CPU), T3 (backplane). If the user asks about the second sensor, they mean T2. Calibrate T2 by running diag temp-cal --sensor T2 and waiting for the done chime.
